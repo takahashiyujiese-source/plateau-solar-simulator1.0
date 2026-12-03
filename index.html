@@ -156,12 +156,12 @@
       <button type="button">住所・施設名を検索</button>
 
       <label for="latitude">緯度</label>
-      <input id="latitude" type="number" step="0.000001" placeholder="例：35.681236">
-
+      <input id="latitude" type="number" step="0.000001" value="35.681236" placeholder="例：35.681236">
+      
       <label for="longitude">経度</label>
-      <input id="longitude" type="number" step="0.000001" placeholder="例：139.767125">
-
-      <button type="button">この地点へ移動</button>
+      <input id="longitude" type="number" step="0.000001" value="139.767125" placeholder="例：139.767125">
+      
+      <button id="move-button" type="button">この地点へ移動</button>
 
       <label for="year">対象年</label>
       <select id="year">
@@ -216,10 +216,36 @@
     attribution: "&copy; OpenStreetMap contributors"
   }).addTo(map);
 
-  L.marker([35.681236, 139.767125])
-    .addTo(map)
-    .bindPopup("東京駅付近")
+  let locationMarker = L.marker([35.681236, 139.767125])
+  .addTo(map)
+  .bindPopup("東京駅付近")
+  .openPopup();
+
+document.getElementById("move-button").addEventListener("click", () => {
+  const latitude = Number(document.getElementById("latitude").value);
+  const longitude = Number(document.getElementById("longitude").value);
+
+  if (
+    Number.isNaN(latitude) ||
+    Number.isNaN(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    alert("緯度・経度を正しく入力してください。");
+    return;
+  }
+
+  map.setView([latitude, longitude], 17);
+
+  locationMarker.setLatLng([latitude, longitude]);
+  locationMarker
+    .bindPopup(`指定地点<br>緯度：${latitude}<br>経度：${longitude}`)
     .openPopup();
+});
+
+
 </script>
 </body>
 </html>
