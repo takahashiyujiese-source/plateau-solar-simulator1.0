@@ -408,7 +408,7 @@
 
     const viewer3d = document.getElementById("viewer-3d");
 
-    const viewer = new Cesium.Viewer("viewer-3d", {
+  const viewer = new Cesium.Viewer("viewer-3d", {
   animation: false,
   timeline: false,
   geocoder: false,
@@ -416,12 +416,8 @@
   sceneModePicker: false,
   baseLayerPicker: false,
   navigationHelpButton: false,
-  fullscreenButton: false,
-  baseLayer: false
+  fullscreenButton: false
 });
-
-viewer.scene.backgroundColor = Cesium.Color.fromCssColorString("#dbeaf4");
-viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString("#dbeaf4");
 
 viewer.camera.flyTo({
   destination: Cesium.Cartesian3.fromDegrees(
