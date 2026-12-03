@@ -215,6 +215,25 @@
         height: 450px;
       }
     }
+
+    #viewer-3d {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  background: #dbeaf4;
+  color: #1f2937;
+}
+
+.viewer-3d-message {
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  text-align: center;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
   </style>
 </head>
 
@@ -300,6 +319,13 @@
     <section class="map-wrapper">
       <div id="map"></div>
 
+<div id="viewer-3d">
+  <div class="viewer-3d-message">
+    <strong>3D表示の準備中</strong><br>
+    次の段階でPLATEAU 3D建物を表示します。
+  </div>
+</div>
+      
       <div id="plateau-message">
         <strong>PLATEAU 3D建物</strong><br>
         現在は未読み込みです。<br>
@@ -390,9 +416,14 @@
       }
     });
 
-    plateauToggle.addEventListener("change", (event) => {
-      plateauMessage.style.display = event.target.checked ? "block" : "none";
-    });
+    const viewer3d = document.getElementById("viewer-3d");
+
+plateauToggle.addEventListener("change", (event) => {
+  const show3d = event.target.checked;
+
+  plateauMessage.style.display = show3d ? "block" : "none";
+  viewer3d.style.display = show3d ? "flex" : "none";
+});
 
     document.getElementById("move-button").addEventListener("click", () => {
       const latitude = Number(document.getElementById("latitude").value);
