@@ -137,6 +137,23 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
     }
+.map-wrapper {
+  position: relative;
+  min-height: 500px;
+}
+
+#plateau-message {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+  font-size: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
   </style>
 </head>
 
@@ -152,6 +169,11 @@
       <label style="margin-top: 0;">
   <input id="map-toggle" type="checkbox" checked style="width: auto;">
   地図を表示
+</label>
+      
+<label>
+  <input id="plateau-toggle" type="checkbox" checked style="width: auto;">
+  PLATEAU 3D建物を表示
 </label>
 
       <label for="address">住所・施設名</label>
@@ -182,7 +204,13 @@
       <button class="secondary-button" type="button">年間シミュレーション</button>
     </aside>
 
-    <section id="map"></section>
+    <section class="map-wrapper">
+  <div id="map"></div>
+
+  <div id="plateau-message">
+    PLATEAU 3D建物：未読み込み
+  </div>
+</section>
 
     <aside class="panel">
       <h2>パネル群・結果</h2>
@@ -333,7 +361,12 @@ document.getElementById("map-toggle").addEventListener("change", (event) => {
   } else {
     map.removeLayer(baseMapLayer);
   }
-});  
+});
+const plateauMessage = document.getElementById("plateau-message");
+
+document.getElementById("plateau-toggle").addEventListener("change", (event) => {
+  plateauMessage.style.display = event.target.checked ? "block" : "none";
+});
 </script>
 </body>
 </html>
