@@ -385,6 +385,9 @@
     const mapToggle = document.getElementById("map-toggle");
     const plateauToggle = document.getElementById("plateau-toggle");
     const plateauMessage = document.getElementById("plateau-message");
+    const plateauBuildingsToggle = document.getElementById(
+     "plateau-buildings-toggle"
+    );
     const searchResults = document.getElementById("search-results");
 
    function moveToLocation(latitude, longitude, label) {
@@ -566,6 +569,20 @@ if (show3d) {
     `;
   }
 }, 800);
+});
+    plateauBuildingsToggle.addEventListener("change", (event) => {
+  if (event.target.checked) {
+    plateauMessage.innerHTML = `
+      <strong>PLATEAU 3D建物</strong><br>
+      建物表示：ON<br>
+      次の段階で、実際の建物データを読み込みます。
+    `;
+  } else {
+    plateauMessage.innerHTML = `
+      <strong>PLATEAU 3D建物</strong><br>
+      建物表示：OFF
+    `;
+  }
 });
   </script>
 </body>
