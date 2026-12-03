@@ -408,6 +408,10 @@
 
     const viewer3d = document.getElementById("viewer-3d");
 
+  const osmImageryProvider = new Cesium.OpenStreetMapImageryProvider({
+  url: "https://a.tile.openstreetmap.org/"
+});
+    
   const viewer = new Cesium.Viewer("viewer-3d", {
   animation: false,
   timeline: false,
