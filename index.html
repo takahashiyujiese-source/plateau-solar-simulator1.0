@@ -149,6 +149,10 @@
   <main>
     <aside class="panel">
       <h2>検索・操作</h2>
+      <label style="margin-top: 0;">
+  <input id="map-toggle" type="checkbox" checked style="width: auto;">
+  地図を表示
+</label>
 
       <label for="address">住所・施設名</label>
       <input id="address" type="text" placeholder="例：東京都千代田区丸の内">
@@ -214,10 +218,13 @@
 <script>
   const map = L.map("map").setView([35.681236, 139.767125], 16);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+const baseMapLayer = L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
     maxZoom: 19,
     attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(map);
+  }
+).addTo(map);
 
   let locationMarker = L.marker([35.681236, 139.767125])
     .addTo(map)
@@ -320,6 +327,13 @@ results.forEach((result, index) => {
       console.error(error);
     }
   });
+document.getElementById("map-toggle").addEventListener("change", (event) => {
+  if (event.target.checked) {
+    baseMapLayer.addTo(map);
+  } else {
+    map.removeLayer(baseMapLayer);
+  }
+});  
 </script>
 </body>
 </html>
