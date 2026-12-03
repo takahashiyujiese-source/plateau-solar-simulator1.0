@@ -275,19 +275,45 @@
         return;
       }
 
-      const firstResult = results[0];
-      const latitude = Number(firstResult.lat);
-      const longitude = Number(firstResult.lon);
+     const searchResults = document.getElementById("search-results");
 
-      document.getElementById("latitude").value = latitude.toFixed(6);
-      document.getElementById("longitude").value = longitude.toFixed(6);
+searchResults.innerHTML = `
+  <p style="margin: 12px 0 6px; font-size: 13px; font-weight: bold;">
+    検索候補
+  </p>
+`;
 
-      map.setView([latitude, longitude], 17);
+results.forEach((result, index) => {
+  const resultButton = document.createElement("button");
 
-      locationMarker.setLatLng([latitude, longitude]);
-      locationMarker
-        .bindPopup(firstResult.display_name)
-        .openPopup();
+  resultButton.type = "button";
+  resultButton.textContent = `${index + 1}. ${result.display_name}`;
+  resultButton.style.marginTop = "6px";
+  resultButton.style.background = "#eef4f8";
+  resultButton.style.color = "#1f2937";
+  resultButton.style.border = "1px solid #b8c5d1";
+  resultButton.style.textAlign = "left";
+  resultButton.style.fontSize = "12px";
+
+  resultButton.addEventListener("click", () => {
+    const latitude = Number(result.lat);
+    const longitude = Number(result.lon);
+
+    document.getElementById("latitude").value = latitude.toFixed(6);
+    document.getElementById("longitude").value = longitude.toFixed(6);
+
+    map.setView([latitude, longitude], 17);
+
+    locationMarker.setLatLng([latitude, longitude]);
+    locationMarker
+      .bindPopup(result.display_name)
+      .openPopup();
+
+    searchResults.innerHTML = "";
+  });
+
+  searchResults.appendChild(resultButton);
+});
 
     } catch (error) {
       alert("検索中にエラーが発生しました。時間をおいて再度お試しください。");
