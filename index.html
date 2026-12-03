@@ -362,15 +362,21 @@
     const plateauMessage = document.getElementById("plateau-message");
     const searchResults = document.getElementById("search-results");
 
-    function moveToLocation(latitude, longitude, label) {
-      map.setView([latitude, longitude], 17);
+   function moveToLocation(latitude, longitude, label) {
+  map.setView([latitude, longitude], 17);
 
-      locationMarker.setLatLng([latitude, longitude]);
-      locationMarker.bindPopup(label).openPopup();
+  locationMarker.setLatLng([latitude, longitude]);
+  locationMarker.bindPopup(label).openPopup();
 
-      document.getElementById("latitude").value = latitude.toFixed(6);
-      document.getElementById("longitude").value = longitude.toFixed(6);
-    }
+  document.getElementById("latitude").value = latitude.toFixed(6);
+  document.getElementById("longitude").value = longitude.toFixed(6);
+
+  plateauMessage.innerHTML = `
+    <strong>PLATEAU 3D建物</strong><br>
+    指定地点：${latitude.toFixed(6)}, ${longitude.toFixed(6)}<br>
+    現在は対応状況を確認する準備段階です。
+  `;
+}
 
     mapToggle.addEventListener("change", (event) => {
       if (event.target.checked) {
