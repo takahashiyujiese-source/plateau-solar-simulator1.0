@@ -408,6 +408,25 @@
 
     const viewer3d = document.getElementById("viewer-3d");
 
+    const viewer = new Cesium.Viewer("viewer-3d", {
+  animation: false,
+  timeline: false,
+  geocoder: false,
+  homeButton: false,
+  sceneModePicker: false,
+  baseLayerPicker: false,
+  navigationHelpButton: false,
+  fullscreenButton: false
+});
+
+viewer.camera.flyTo({
+  destination: Cesium.Cartesian3.fromDegrees(
+    139.767125,
+    35.681236,
+    1500
+  )
+});
+
 plateauToggle.addEventListener("change", (event) => {
   const show3d = event.target.checked;
 
