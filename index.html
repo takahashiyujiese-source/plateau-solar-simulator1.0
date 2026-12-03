@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PLATEAU Solar Simulator</title>
+  <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
 
   <style>
     * {
@@ -126,9 +130,12 @@
         grid-template-columns: 1fr;
       }
 
-      .map-area {
-        min-height: 400px;
-      }
+      #map {
+  min-height: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
     }
   </style>
 </head>
@@ -170,12 +177,7 @@
       <button class="secondary-button" type="button">年間シミュレーション</button>
     </aside>
 
-    <section class="map-area">
-      <div>
-        <h2>地図・PLATEAU 3D建物表示エリア</h2>
-        <p>次の段階で、ここに地図と3D建物を表示します。</p>
-      </div>
-    </section>
+    <section id="map"></section>
 
     <aside class="panel">
       <h2>パネル群・結果</h2>
@@ -204,5 +206,20 @@
       <button class="secondary-button" type="button">PDFを出力</button>
     </aside>
   </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  const map = L.map("map").setView([35.681236, 139.767125], 16);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(map);
+
+  L.marker([35.681236, 139.767125])
+    .addTo(map)
+    .bindPopup("東京駅付近")
+    .openPopup();
+</script>
 </body>
 </html>
