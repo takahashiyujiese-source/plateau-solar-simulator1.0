@@ -10,6 +10,11 @@
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   >
 
+  <link
+  href="https://cesium.com/downloads/cesiumjs/releases/1.118/Build/Cesium/Widgets/widgets.css"
+  rel="stylesheet"
+>
+  
   <style>
     * {
       box-sizing: border-box;
@@ -319,12 +324,7 @@
     <section class="map-wrapper">
       <div id="map"></div>
 
-<div id="viewer-3d">
-  <div class="viewer-3d-message">
-    <strong>3D表示の準備中</strong><br>
-    次の段階でPLATEAU 3D建物を表示します。
-  </div>
-</div>
+　　　<div id="viewer-3d"></div>
       
       <div id="plateau-message">
         <strong>PLATEAU 3D建物</strong><br>
@@ -361,6 +361,7 @@
     </aside>
   </main>
 
+　<script src="https://cesium.com/downloads/cesiumjs/releases/1.118/Build/Cesium/Cesium.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
