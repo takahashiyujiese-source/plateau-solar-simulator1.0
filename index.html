@@ -486,12 +486,26 @@
   `;
 
   setTimeout(() => {
+  const isTokyo23Wards =
+    latitude >= 35.55 &&
+    latitude <= 35.82 &&
+    longitude >= 139.55 &&
+    longitude <= 139.92;
+
+  if (isTokyo23Wards) {
     plateauMessage.innerHTML = `
       <strong>PLATEAU 3D建物</strong><br>
-      この地点の対応状況を確認する機能は、次の段階で接続します。<br>
-      地点：${latitude.toFixed(6)}, ${longitude.toFixed(6)}
+      対応地域です（テスト表示）。<br>
+      次の段階で3D建物を読み込みます。
     `;
-  }, 800);
+  } else {
+    plateauMessage.innerHTML = `
+      <strong>PLATEAU 3D建物</strong><br>
+      この地域は現在、PLATEAU 3D建物データに対応していません。<br>
+      ※現在は東京23区のみテスト対応です。
+    `;
+  }
+}, 800);
 });
   </script>
 </body>
