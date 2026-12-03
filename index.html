@@ -241,134 +241,136 @@
       <button class="secondary-button" type="button">PDFを出力</button>
     </aside>
   </main>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
   const map = L.map("map").setView([35.681236, 139.767125], 16);
 
-const baseMapLayer = L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors"
-  }
-).addTo(map);
+  const baseMapLayer = L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }
+  ).addTo(map);
 
   let locationMarker = L.marker([35.681236, 139.767125])
     .addTo(map)
     .bindPopup("東京駅付近")
     .openPopup();
 
-  document.getElementById("move-button").addEventListener("click", () => {
-    const latitude = Number(document.getElementById("latitude").value);
-    const longitude = Number(document.getElementById("longitude").value);
+  const mapToggle = document.getElementById("map-toggle");
 
-    if (
-      Number.isNaN(latitude) ||
-      Number.isNaN(longitude) ||
-      latitude < -90 ||
-      latitude > 90 ||
-      longitude < -180 ||
-      longitude > 180
-    ) {
-      alert("緯度・経度を正しく入力してください。");
-      return;
-    }
+  if (mapToggle) {
+    mapToggle.addEventListener("change", (event) => {
+      if (event.target.checked) {
+        baseMapLayer.addTo(map);
+      } else {
+        map.removeLayer(baseMapLayer);
+      }
+    });
+  }
 
-    map.setView([latitude, longitude], 17);
+  const plateauMessage = document.getElementById("plateau-message");
+  const plateauToggle = document.getElementById("plateau-toggle");
 
-    locationMarker.setLatLng([latitude, longitude]);
-    locationMarker
-      .bindPopup(`指定地点<br>緯度：${latitude}<br>経度：${longitude}`)
-      .openPopup();
-  });
+  if (plateauMessage && plateauToggle) {
+    plateauToggle.addEventListener("change", (event) => {
+      plateauMessage.style.display = event.target.checked ? "block" : "none";
+    });
+  }
 
-  document.getElementById("search-button").addEventListener("click", async () => {
-    const query = document.getElementById("address").value.trim();
+  const moveButton = document.getElementById("move-button");
 
-    if (!query) {
-      alert("住所または施設名を入力してください。");
-      return;
-    }
+  if (moveButton) {
+    moveButton.addEventListener("click", () => {
+      const latitude = Number(document.getElementById("latitude").value);
+      const longitude = Number(document.getElementById("longitude").value);
 
-    try {
-      const searchText = query.includes("日本")
-        ? query
-        : `日本 ${query}`;
-
-      const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=jp&accept-language=ja&q=${encodeURIComponent(searchText)}`
-      );
-
-      const results = await response.json();
-
-      if (!results.length) {
-        alert(
-          "検索結果が見つかりませんでした。\n" +
-          "住所は都道府県・市区町村・番地を詳しく入力してください。"
-        );
+      if (
+        Number.isNaN(latitude) ||
+        Number.isNaN(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+      ) {
+        alert("緯度・経度を正しく入力してください。");
         return;
       }
 
-     const searchResults = document.getElementById("search-results");
-
-searchResults.innerHTML = `
-  <p style="margin: 12px 0 6px; font-size: 13px; font-weight: bold;">
-    検索候補
-  </p>
-`;
-
-results.forEach((result, index) => {
-  const resultButton = document.createElement("button");
-
-  resultButton.type = "button";
-  resultButton.textContent = `${index + 1}. ${result.display_name}`;
-  resultButton.style.marginTop = "6px";
-  resultButton.style.background = "#eef4f8";
-  resultButton.style.color = "#1f2937";
-  resultButton.style.border = "1px solid #b8c5d1";
-  resultButton.style.textAlign = "left";
-  resultButton.style.fontSize = "12px";
-
-  resultButton.addEventListener("click", () => {
-    const latitude = Number(result.lat);
-    const longitude = Number(result.lon);
-
-    document.getElementById("latitude").value = latitude.toFixed(6);
-    document.getElementById("longitude").value = longitude.toFixed(6);
-
-    map.setView([latitude, longitude], 17);
-
-    locationMarker.setLatLng([latitude, longitude]);
-    locationMarker
-      .bindPopup(result.display_name)
-      .openPopup();
-
-    searchResults.innerHTML = "";
-  });
-
-  searchResults.appendChild(resultButton);
-});
-
-    } catch (error) {
-      alert("検索中にエラーが発生しました。時間をおいて再度お試しください。");
-      console.error(error);
-    }
-  });
-document.getElementById("map-toggle").addEventListener("change", (event) => {
-  if (event.target.checked) {
-    baseMapLayer.addTo(map);
-  } else {
-    map.removeLayer(baseMapLayer);
+      map.setView([latitude, longitude], 17);
+      locationMarker.setLatLng([latitude, longitude]);
+      locationMarker
+        .bindPopup(`指定地点<br>緯度：${latitude}<br>経度：${longitude}`)
+        .openPopup();
+    });
   }
-});
-const plateauMessage = document.getElementById("plateau-message");
 
-document.getElementById("plateau-toggle").addEventListener("change", (event) => {
-  plateauMessage.style.display = event.target.checked ? "block" : "none";
-});
+  const searchButton = document.getElementById("search-button");
+
+  if (searchButton) {
+    searchButton.addEventListener("click", async () => {
+      const query = document.getElementById("address").value.trim();
+
+      if (!query) {
+        alert("住所または施設名を入力してください。");
+        return;
+      }
+
+      try {
+        const searchText = query.includes("日本")
+          ? query
+          : `日本 ${query}`;
+
+        const response = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=jp&accept-language=ja&q=${encodeURIComponent(searchText)}`
+        );
+
+        const results = await response.json();
+        const searchResults = document.getElementById("search-results");
+
+        if (!results.length) {
+          alert("検索結果が見つかりませんでした。");
+          return;
+        }
+
+        searchResults.innerHTML = "<p>検索候補</p>";
+
+        results.forEach((result, index) => {
+          const button = document.createElement("button");
+
+          button.type = "button";
+          button.textContent = `${index + 1}. ${result.display_name}`;
+          button.style.marginTop = "6px";
+          button.style.background = "#eef4f8";
+          button.style.color = "#1f2937";
+          button.style.border = "1px solid #b8c5d1";
+          button.style.textAlign = "left";
+          button.style.fontSize = "12px";
+
+          button.addEventListener("click", () => {
+            const latitude = Number(result.lat);
+            const longitude = Number(result.lon);
+
+            document.getElementById("latitude").value = latitude.toFixed(6);
+            document.getElementById("longitude").value = longitude.toFixed(6);
+
+            map.setView([latitude, longitude], 17);
+            locationMarker.setLatLng([latitude, longitude]);
+            locationMarker.bindPopup(result.display_name).openPopup();
+
+            searchResults.innerHTML = "";
+          });
+
+          searchResults.appendChild(button);
+        });
+      } catch (error) {
+        alert("検索中にエラーが発生しました。");
+        console.error(error);
+      }
+    });
+  }
 </script>
 </body>
 </html>
