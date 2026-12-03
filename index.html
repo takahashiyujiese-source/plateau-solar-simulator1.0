@@ -258,15 +258,30 @@ document.getElementById("search-button").addEventListener("click", async () => {
       `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=jp&q=${encodeURIComponent(query)}`,
       {
         headers: {
-          "Accept-Language": "ja"
-        }
-      }
+ document.getElementById("search-button").addEventListener("click", async () => {
+  const query = document.getElementById("address").value.trim();
+
+  if (!query) {
+    alert("住所または施設名を入力してください。");
+    return;
+  }
+
+  try {
+    const searchText = query.includes("日本")
+      ? query
+      : `日本 ${query}`;
+
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=jp&accept-language=ja&q=${encodeURIComponent(searchText)}`
     );
 
     const results = await response.json();
 
     if (!results.length) {
-      alert("検索結果が見つかりませんでした。");
+      alert(
+        "検索結果が見つかりませんでした。\n" +
+        "住所は「都道府県 市区町村 番地」のように、できるだけ詳しく入力してください。"
+      );
       return;
     }
 
